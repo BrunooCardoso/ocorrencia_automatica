@@ -1,0 +1,10 @@
+
+O que é preciso para preencher a ocorrência?
+
+    Data da falta
+    hora (final ou inicial)
+    
+    Nome do servidor
+    Secretaria
+    Período
+    Matrícula
