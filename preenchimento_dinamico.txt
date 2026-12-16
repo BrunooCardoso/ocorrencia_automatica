@@ -1,0 +1,25 @@
+
+
+
+Como calcular o horário a ser substituído?
+
+    A carga horário do servidor pode ser diferente em cada dia 
+    É possível puxar a carga horária por dia artavés da coluna "Carga Horária" na tabela
+
+    Quando tiver um ponto faltante:
+      A hora a ser inserida será a média das horas do tipo de ponto do dia específico
+      Ex.: Se o ponto de entrada da segunda feira está faltando, a hora calculada vai ser a média dos horários dos pontos de entrada 
+           de todas as segundas
+
+    Um dia com ponto correto tem:
+      06 horas diárias: 02 pontos/dia | Entrada - Saída
+      08 horas diárias: 04 pontos/dia | Entrada - Saída intervalo - Retorno intervalo - Saída
+      10 horas diárias: 04 pontos/dia | Entrada - Saída intervalo - Retorno intervalo - Saída
+
+
+
+
+    Como o sistema verifica que tem ponto faltante:
+      Percorre a tabela e pega a carga horária do dia;
+      A partir da carga horária diária, sabe-se a quantidade de pontos necessários no dia;
+      Se tem menos pontos batidos do que o necessário, existe um ponto faltante;

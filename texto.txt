@@ -8,3 +8,28 @@ O que é preciso para preencher a ocorrência?
     Secretaria
     Período
     Matrícula
+
+
+Incluir:
+
+    Caso que não há horário de entrada nem saída
+    Caso em que há ponto batido extra (só de entrada, só de saída, e de entrada e saída)
+    Caso em que há ponto batido extra e um faltante (entrada extra e saída faltante, entrada faltante e saída extra)
+    Quando há ponto extra: Desconsiderar registro (batida excedente) Indicar o horário a ser excluído
+    Caso em que nenhum ponto foi batido
+    Preenchimento do cabeçalho
+    Intervalos de almoço
+    Preenchimento de horários dinâmico (a partir do horário do servidor)
+    Novas linhas caso quantidade exceda as linhas do arquivo
+    Preenchimento do código por data
+    Preenchimento das observações?
+
+
+o código falha para o caso em que a pessoa bate ponto de saída extra (ex.: entrada 07:25 e saidas 13:01 e 13:59, a saida escolhida
+pelo código é 13:01, porque o criterio de escolha que usei é o mais próximo dos minutos de entrada, o problema é que a carga horaria 
+trabalhada total dá menos de 6 horas nessa escolha, por isso a saida escolhida tinha que ser 13:59)
+
+
+fazer switch case?
+
+Otimizar o código para o cargo de 8H. Comparar com o horário do relatório

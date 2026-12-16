@@ -20,12 +20,27 @@ entradas = []
 saidas = []
 data_faltas = []
 
-for linha in tabela:
+# coleta datas com pontos faltantes ou extras:
+for linha in tabela: 
   
     try:
-        hora_entrada, hora_saida = linha[1].split()
-        entradas.append(hora_entrada)
-        saidas.append(hora_saida)
+        pontos = linha[1].split()
+        if len(pontos) == 2:       # caso dois pontos batidos
+            hora_entrada, hora_saida = linha[1].split()
+            #entradas.append(hora_entrada)
+            #saidas.append(hora_saida)
+
+        elif len(pontos) == 0:     # caso nenhum ponto batido
+            data_faltas.append(linha[0])
+            
+        elif len(pontos) == 1:     # caso um ponto batido
+            data_faltas.append(linha[0])
+            
+        else:                      # caso mais de 2 pontos batidos
+            data_faltas.append(linha[0])
+
+
+            
     except ValueError:
        falta = linha[1]
        data_faltas.append(linha[0])
@@ -35,12 +50,13 @@ for linha in tabela:
 #print("Entradas: ", entradas)
 #print("Saídas: ", saidas)
 
-print("Datas das faltas:",data_faltas)
+print("Datas das faltas:",data_faltas) # datas com pontos faltantes ou extras:
 
 n = 0
 index_faltas = []
 hora_falta = [ ]
 
+# datas com pontos faltantes ou extras:
 for linha in tabela:
     linha.append(n)
     #print(linha)
@@ -70,6 +86,8 @@ for ind, h in dicionario.items():
     if hora == '07':
         dic_pontos[i] = '13:' + str(int(min) + random.randint(1,5))
     elif hora == '13':
+        dic_pontos[i] = '07:' + str(int(min) - random.randint(1,5))
+    elif hora == '':
         dic_pontos[i] = '07:' + str(int(min) - random.randint(1,5))
 
     i+=1
